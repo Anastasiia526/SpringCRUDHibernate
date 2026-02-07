@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Index</title>
+</head>
+<body>
+
+<div th:each="flower : ${flowers}">
+    <a th:href="@{/flowers/{id}(id=${flower.getId()})}"
+       th:text="${flower.getName() + ', ' + flower.getLatinName()+ ', ' + flower.getType() + ', ' + flower.getRoom() + ', ' + flower.getHealthStatus()}">flower</a>
+</div>
+
+<br/>
+<hr/>
+
+<a th:href="/flowers/new">Create new flower</a>
+
+</body>
+</html>
